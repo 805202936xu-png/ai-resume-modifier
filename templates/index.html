@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 简历修改助手</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI 简历修改助手</h1>
+            <p class="subtitle">让 AI 帮你打造完美的简历</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <div class="form-group">
+                    <label for="resume">📝 你的简历内容</label>
+                    <textarea id="resume" placeholder="请在此粘贴你的简历内容...
+
+例如：
+姓名：张三
+工作经验：
+- 2020-2023 某某科技公司 软件工程师
+  负责后端开发，使用 Java 和 Spring Boot..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="jobDescription">💼 目标职位描述（可选）</label>
+                    <textarea id="jobDescription" placeholder="如果你有特定的目标职位，可以在此粘贴职位描述，AI 会帮你针对性优化简历..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>🎯 修改方式</label>
+                    <div class="modification-options">
+                        <label class="option-card">
+                            <input type="radio" name="modificationType" value="optimize" checked>
+                            <div class="option-content">
+                                <span class="option-icon">✨</span>
+                                <span class="option-title">优化表达</span>
+                                <span class="option-desc">让语言更专业、精炼</span>
+                            </div>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="modificationType" value="match_job">
+                            <div class="option-content">
+                                <span class="option-icon">🎯</span>
+                                <span class="option-title">匹配职位</span>
+                                <span class="option-desc">针对目标职位优化</span>
+                            </div>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="modificationType" value="expand">
+                            <div class="option-content">
+                                <span class="option-icon">📈</span>
+                                <span class="option-title">扩展内容</span>
+                                <span class="option-desc">丰富细节和成就</span>
+                            </div>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="modificationType" value="summarize">
+                            <div class="option-content">
+                                <span class="option-icon">📋</span>
+                                <span class="option-title">精简内容</span>
+                                <span class="option-desc">删除冗余，突出重点</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <button id="modifyBtn" class="submit-btn">
+                    <span class="btn-text">开始修改</span>
+                    <span class="btn-loading" style="display: none;">
+                        <span class="spinner"></span>
+                        处理中...
+                    </span>
+                </button>
+            </div>
+
+            <div id="resultSection" class="result-section" style="display: none;">
+                <div class="result-header">
+                    <h2>🎉 修改完成</h2>
+                    <div class="result-actions">
+                        <button id="copyBtn" class="action-btn">
+                            <span class="btn-icon">📋</span>
+                            复制
+                        </button>
+                        <button id="downloadBtn" class="action-btn">
+                            <span class="btn-icon">💾</span>
+                            下载
+                        </button>
+                    </div>
+                </div>
+                <div class="result-content">
+                    <pre id="modifiedResume"></pre>
+                </div>
+            </div>
+
+            <div id="errorSection" class="error-section" style="display: none;">
+                <div class="error-content">
+                    <span class="error-icon">⚠️</span>
+                    <span id="errorMessage"></span>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by 阿里云百炼 | 让 AI 助力你的职业发展</p>
+        </footer>
+    </div>
+
+    <div id="toast" class="toast" style="display: none;"></div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
